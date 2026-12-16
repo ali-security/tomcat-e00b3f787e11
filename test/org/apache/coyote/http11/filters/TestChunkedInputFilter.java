@@ -814,7 +814,7 @@ public class TestChunkedInputFilter extends TomcatBaseTest {
         // Setup Tomcat instance
         Tomcat tomcat = getTomcatInstance();
 
-        assertTrue(tomcat.getConnector().setProperty(
+        Assert.assertTrue(tomcat.getConnector().setProperty(
                 "maxExtensionSize", Integer.toString(EXT_SIZE_LIMIT)));
 
         // No file system docBase required
@@ -851,9 +851,9 @@ public class TestChunkedInputFilter extends TomcatBaseTest {
         client.processRequest();
 
         if (ok) {
-            assertTrue(client.isResponse200());
+            Assert.assertTrue(client.isResponse200());
         } else {
-            assertTrue(client.isResponse500());
+            Assert.assertTrue(client.isResponse500());
         }
     }
 

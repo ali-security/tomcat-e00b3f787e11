@@ -188,6 +188,22 @@ public class TestLoadBalancerDrainingValve {
     }
 
     @Test
+    public void testDisabledInvalidSessionLeadingSlashBackslash() throws Exception {
+        // Browsers treat \ as / so /\host is also a protocol relative redirect
+        runValve("DIS", false, false, false, null, "/\\evil.com/path", "/evil.com/path");
+    }
+
+    @Test
+    public void testDisabledInvalidSessionLeadingBackslashSlash() throws Exception {
+        runValve("DIS", false, false, false, "foo=bar", "\\/evil.com", "/evil.com");
+    }
+
+    @Test
+    public void testDisabledInvalidSessionLeadingBackslashes() throws Exception {
+        runValve("DIS", false, false, false, null, "//\\\\evil.com", "/evil.com");
+    }
+
+    @Test
     public void testDisabledInvalidSessionUriParamProtocolRelative() throws Exception {
         // Removing the session ID path parameter must not create a protocol
         // relative redirect
